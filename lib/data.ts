@@ -1,0 +1,142 @@
+import { Product, Order } from './types'
+
+export const products: Product[] = [
+  {
+    id: '1',
+    name: 'Celestial Band',
+    description: 'A delicate gold band featuring hand-engraved celestial motifs. Each star and moon is carefully etched by our master artisans, creating a piece that captures the magic of the night sky. The ring is crafted from 18k gold and has a comfortable, lightweight feel perfect for everyday wear.',
+    price: 485,
+    images: [
+      'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=800&h=800&fit=crop',
+    ],
+    category: 'rings',
+    sizes: ['5', '6', '7', '8', '9'],
+    inStock: true,
+    featured: true,
+    createdAt: '2024-01-15',
+  },
+  {
+    id: '2',
+    name: 'Whisper Chain',
+    description: 'An ultra-fine chain necklace with a single freshwater pearl pendant. The chain is crafted from sterling silver with a rhodium finish to prevent tarnishing. The pearl is hand-selected for its luster and slight asymmetry, embracing natural imperfection.',
+    price: 275,
+    images: [
+      'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=800&fit=crop',
+    ],
+    category: 'necklaces',
+    inStock: true,
+    featured: true,
+    createdAt: '2024-01-20',
+  },
+  {
+    id: '3',
+    name: 'Luna Drops',
+    description: 'Crescent moon earrings featuring hammered texture and a subtle matte finish. These earrings are made from recycled 14k gold and feature secure lever-back closures. Light enough for all-day wear, they catch the light beautifully with every movement.',
+    price: 320,
+    images: [
+      'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1630019852942-f89202989a59?w=800&h=800&fit=crop',
+    ],
+    category: 'earrings',
+    inStock: true,
+    featured: true,
+    createdAt: '2024-02-01',
+  },
+  {
+    id: '4',
+    name: 'Solstice Cuff',
+    description: 'A minimalist cuff bracelet with an organic, hand-forged shape. The open design allows for easy wearing and subtle adjustment. Made from solid brass with a gold vermeil finish, this piece develops a beautiful patina over time.',
+    price: 195,
+    images: [
+      'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&h=800&fit=crop',
+    ],
+    category: 'bracelets',
+    inStock: true,
+    createdAt: '2024-02-10',
+  },
+  {
+    id: '5',
+    name: 'Essence Ring',
+    description: 'A sculptural statement ring with flowing, organic lines. This piece is cast using the lost-wax method, ensuring each ring has subtle unique characteristics. Available in sterling silver with a high polish finish.',
+    price: 245,
+    images: [
+      'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=800&h=800&fit=crop',
+    ],
+    category: 'rings',
+    sizes: ['5', '6', '7', '8'],
+    inStock: true,
+    createdAt: '2024-02-15',
+  },
+  {
+    id: '6',
+    name: 'Meridian Necklace',
+    description: 'A layered chain necklace with three delicate strands at different lengths. Each strand features tiny hand-set cubic zirconia stones that catch the light like dewdrops. The adjustable clasp allows for versatile styling.',
+    price: 385,
+    images: [
+      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&h=800&fit=crop',
+    ],
+    category: 'necklaces',
+    inStock: true,
+    createdAt: '2024-02-20',
+  },
+  {
+    id: '7',
+    name: 'Petal Studs',
+    description: 'Delicate flower-inspired stud earrings with textured petals. Each petal is individually shaped and soldered, creating dimension and depth. Made from 14k gold fill with sterling silver posts for sensitive ears.',
+    price: 145,
+    images: [
+      'https://images.unsplash.com/photo-1630019852942-f89202989a59?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&h=800&fit=crop',
+    ],
+    category: 'earrings',
+    inStock: true,
+    createdAt: '2024-03-01',
+  },
+  {
+    id: '8',
+    name: 'Terra Bangle',
+    description: 'An earthy, textured bangle with a raw, organic finish. Inspired by natural formations, this piece features an uneven surface that feels grounding and elemental. Made from bronze with a protective sealant.',
+    price: 165,
+    images: [
+      'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800&h=800&fit=crop',
+    ],
+    category: 'bracelets',
+    inStock: false,
+    createdAt: '2024-03-05',
+  },
+]
+
+export const orders: Order[] = [
+  {
+    id: 'ORD-001',
+    items: [
+      { product: products[0], quantity: 1, size: '7' },
+      { product: products[1], quantity: 1 },
+    ],
+    total: 760,
+    status: 'shipped',
+    customerEmail: 'sarah@example.com',
+    customerName: 'Sarah Johnson',
+    shippingAddress: '123 Main St, New York, NY 10001',
+    createdAt: '2024-03-10',
+  },
+  {
+    id: 'ORD-002',
+    items: [
+      { product: products[2], quantity: 2 },
+    ],
+    total: 640,
+    status: 'processing',
+    customerEmail: 'emma@example.com',
+    customerName: 'Emma Williams',
+    shippingAddress: '456 Oak Ave, Los Angeles, CA 90001',
+    createdAt: '2024-03-12',
+  },
+]
